@@ -1,96 +1,98 @@
-🧍 People Detection & Unique Counting System
+🧍‍♂️ People Detection & Unique Counting System
+<p align="center"> <em>Fast • Accurate • FPS-Optimized • Clean UI</em> </p> <p align="center"> <img src="https://img.shields.io/badge/YOLOv8-Ultralytics-blue?style=for-the-badge"/> <img src="https://img.shields.io/badge/Streamlit-UI-red?style=for-the-badge"/> <img src="https://img.shields.io/badge/OpenCV-Video-green?style=for-the-badge"/> <img src="https://img.shields.io/badge/Python-3.10-yellow?style=for-the-badge"/> </p>
+✨ Project Overview
 
-This project is a real-time People Detection and Unique Counting System built using YOLO (Ultralytics) and Streamlit.
-It detects people in a video, tracks them across frames, and counts unique individuals without duplicate counting.
+This project is a People Detection & Unique Counting System that detects people in videos, tracks them across frames, and counts each person only once, even if they appear multiple times.
 
-🚀 Key Features
+It is optimized for speed, uses FPS-based frame processing, and provides a clean Streamlit interface.
 
-✅ Detects people in videos
+🎯 Key Highlights
 
-🎯 Tracks each person using unique IDs
+✅ Real-time people detection
+✅ Unique ID-based tracking (no duplicate counting)
+✅ FPS-based fast processing
+✅ Session-only frame storage
+✅ Auto cleanup on new upload
+✅ Clean & modern UI
 
-👥 Counts unique people (no repeated counting)
+🧠 How It Works (Visual Flow)
+Upload Video
+     ↓
+FPS-based Frame Extraction
+     ↓
+YOLO Person Detection
+     ↓
+ID-based Tracking
+     ↓
+Unique People Counting
+     ↓
+Result Display (UI + Frames)
 
-⚡ Fast processing using FPS-based frame skipping
+⚙️ Core Logic Explained (Simple)
 
-🖼 Stores detection frames only for the current video
+The video is processed 1 frame per second (FPS optimization)
 
-🧹 Automatically clears old data when a new video is uploaded
+YOLO detects people in each selected frame
 
-🎨 Clean and simple Streamlit UI
+Tracker assigns a unique ID to each person
 
-🧠 How It Works (Simple Logic)
+IDs are stored in a set to avoid duplicate counting
 
-User uploads a video.
+Detection frames are stored temporarily
 
-Video is processed frame-by-frame (1 frame per second for speed).
+Uploading a new video clears all old data automatically
 
-YOLO detects people and assigns tracking IDs.
-
-Same person appearing in multiple frames keeps the same ID.
-
-Unique IDs are stored to avoid duplicate counting.
-
-Detection frames are saved temporarily and shown in UI.
-
-When a new video is uploaded, all previous frames are cleared.
-
-🛠 Technologies Used
-
-Python 3.10
-
-YOLOv8 (Ultralytics)
-
-OpenCV
-
-Streamlit
-
-NumPy
-
+🛠 Tech Stack
+Component	Technology
+Model	YOLOv8 (Ultralytics)
+UI	Streamlit
+Video	OpenCV
+Language	Python 3.10
+Tracking	ByteTrack (YOLO built-in)
 📂 Project Structure
 people_detection/
 │
-├── app.py                # Main Streamlit application
-├── best.pt               # Trained YOLO model (people detection)
-├── upload/               # Temporary stored frames (auto cleared)
-├── README.md             # Project documentation
+├── app.py          # Main Streamlit app
+├── best.pt         # Trained YOLO model
+├── upload/         # Temporary detection frames (auto-cleared)
+├── README.md       # Documentation
+└── .gitignore
 
-▶️ How to Run the Project
-1️⃣ Install Requirements
+▶️ How to Run
+1️⃣ Install Dependencies
 pip install streamlit ultralytics opencv-python numpy
 
 2️⃣ Place Model
-
-Put your trained YOLO model here:
-
 best.pt
 
-3️⃣ Run Application
+3️⃣ Start Application
 streamlit run app.py
 
-4️⃣ Use the App
+🖥 UI Preview (Concept)
 
-Upload an MP4 video
+Upload video from sidebar
 
 Click Start Processing
 
-View detected people and unique count
+View:
+
+Live detection frames
+
+Unique people count
+
+Stored frames (current session only)
+
+(Old frames disappear automatically on new upload)
 
 ⚡ Performance Optimization
 
-Uses FPS-based frame skipping (1 frame per second)
+🚀 Processes only required frames
 
-Avoids processing unnecessary frames
+🧠 Avoids redundant detections
 
-Reduces CPU/GPU load significantly
+💾 No permanent storage of frames
 
-🧪 Example Output
-
-Bounding boxes with person ID + confidence
-
-Unique people count displayed in real time
-
-Selected detection frames shown in UI
+🧹 Session-clean architecture
 
 🎓 Use Cases
 
@@ -100,16 +102,17 @@ Classroom monitoring
 
 Surveillance systems
 
-Smart city applications
-
 Event crowd counting
 
-📌 Conclusion
+Smart city solutions
 
-This system provides an efficient and accurate way to detect and count people in videos without duplication.
-It is lightweight, fast, and easy to use, making it suitable for academic and real-world applications.
+🏁 Conclusion
+
+This system provides an efficient and reliable solution for detecting and counting people in videos while maintaining high performance and a clean user experience. It is suitable for both academic projects and real-world applications.
 
 👤 Author
 
 Mustafeez Shaikh
 BE – Computer Science Engineering
+
+<p align="center"> ⭐ If you like this project, give it a star! </p>
