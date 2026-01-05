@@ -17,6 +17,7 @@ The system is designed to be **fast**, **clean**, and **easy to use**, with a si
 
 ---
 
+
 ## 🧠 How the System Works
 
 1. A video is uploaded by the user.
